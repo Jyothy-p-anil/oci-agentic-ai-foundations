@@ -73,3 +73,15 @@ for t in tools:
     print(f"  • {t.name}: {t.description}")
 
 print()
+
+
+# STEP 3: Create the Agent
+
+from langchain.agents import create_agent
+
+agent = create_agent(
+    model=model,
+    tools=tools,
+)
+
+print("Agent created successfully")
