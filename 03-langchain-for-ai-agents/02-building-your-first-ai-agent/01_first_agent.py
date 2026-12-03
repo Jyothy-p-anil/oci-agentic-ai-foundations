@@ -84,4 +84,81 @@ agent = create_agent(
     tools=tools,
 )
 
-print("Agent created successfully")
+# STEP 4: Run the Agent
+
+def run_agent(question: str):
+    """Run the agent and print a clean, beginner-friendly execution trace."""
+
+    print(f"\n🧑 User: {question}")
+    print("-" * 60)
+
+    result = agent.invoke({
+        "messages": [("user", question)]
+    })
+
+    print("🔎 Clean Agent Execution Trace")
+    print("-" * 60)
+
+    step = 1
+
+    for msg in result["messages"]:
+
+        # Human message
+        if msg.type == "human":
+            print(f"{step}. User asked:")
+            print(f"   {msg.content}")
+            step += 1
+
+        # AI tool call
+        elif msg.type == "ai" and getattr(msg, "tool_calls", None):
+            for tool_call in msg.tool_calls:
+                tool_name = tool_call["name"]
+                tool_args = tool_call["args"]
+
+                print(f"{step}. Agent decision:")
+                print(f"   I need to use the tool: {tool_name}")
+                print(f"   Tool input: {tool_args}")
+                step += 1
+
+        # Tool result
+        elif msg.type == "tool":
+            print(f"{step}. Tool observation:")
+            print(f"   Tool returned: {msg.content}")
+            step += 1
+
+        # Final AI response
+        elif msg.type == "ai" and msg.content:
+            print(f"{step}. Final answer:")
+            print(f"   {msg.text}")
+            step += 1
+
+    print("=" * 60)
+
+
+# TEST CASE 1: Simple addition
+
+run_agent("What is 42 + 58?")
+
+
+
+# TEST CASE 2: Medium complexity — multiple steps
+
+run_agent("What is 15 multiplied by 8, then divided by 3?")
+
+
+# TEST CASE 3: Complex reasoning — planning required
+
+run_agent(
+    "I have a rectangle with width 12 and height 7. "
+    "What is its area, and what is the square root of that area?"
+)
+
+
+# TEST CASE 4: Edge case — error handling
+
+run_agent("What is 100 divided by 0?")
+
+
+# Final message
+
+print("Agent demo complete! Next: try 03_search_agent.py")
