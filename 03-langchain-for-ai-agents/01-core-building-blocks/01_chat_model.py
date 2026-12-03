@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 
 script_dir = Path(__file__).resolve().parent
-env_path = script_dir.parent / ".env"
+env_path = script_dir.parent.parent / ".env"
 
 load_dotenv(dotenv_path=env_path)
 

@@ -6,7 +6,7 @@ from langchain_core.output_parsers import StrOutputParser
 
 # Load environment variables
 script_dir = Path(__file__).resolve().parent
-load_dotenv(script_dir.parent / ".env")
+load_dotenv(script_dir.parent.parent / ".env")
 
 # Initialize model
 model = init_chat_model("google_genai:gemini-3.5-flash-lite")
