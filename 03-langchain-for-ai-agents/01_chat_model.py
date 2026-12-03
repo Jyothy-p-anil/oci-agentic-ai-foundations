@@ -1,25 +1,19 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 
-# Load API key
-load_dotenv()
+script_dir = Path(__file__).resolve().parent
+env_path = script_dir.parent / ".env"
 
-api_key = os.getenv("GOOGLE_API_KEY")
+load_dotenv(dotenv_path=env_path)
 
-if not api_key:
-    raise ValueError("API Key Missing")
+print("GOOGLE_API_KEY found:", bool(os.getenv("GOOGLE_API_KEY")))
 
-print("API Key Found")
+model = init_chat_model("google_genai:gemini-3.5-flash-lite")
 
-# Initialize the chat model
-model = init_chat_model(
-    "gemini-3.5-flash-lite",
-    model_provider="google_genai"
-)
+response = model.invoke("What is LangChain in one sentence?")
 
-# Invoke the model
-response = model.invoke("What is LangChain?")
-
-# Extract the text response
+print("=== Model Response ===")
 print(response.text)
+print()

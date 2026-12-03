@@ -1,14 +1,17 @@
 from langchain_core.prompts import ChatPromptTemplate
 
-# Define a chat prompt template
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful Python tutor."),
-    ("human", "Explain {concept} with a simple Python example.")
+chat_template = ChatPromptTemplate.from_messages([
+    ("system", "You are a helpful coding tutor. Keep answers short and clear."),
+    ("human", "Explain {concept} with a simple Python example."),
 ])
 
-# Fill the placeholder
-formatted_prompt = prompt.invoke(
-    {"concept": "for loops"}
+messages = chat_template.format_messages(
+    concept="list comprehension"
 )
 
-print(formatted_prompt.to_string())
+print("=== Chat Messages ===")
+
+for msg in messages:
+    print(f"  [{msg.type}]: {msg.content[:80]}...")
+
+print()

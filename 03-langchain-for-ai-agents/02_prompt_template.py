@@ -1,13 +1,12 @@
 from langchain_core.prompts import PromptTemplate
 
-# Define a reusable prompt template
-prompt = PromptTemplate.from_template(
-    "Explain {concept} in simple terms."
+simple_template = PromptTemplate(
+    input_variables=["topic"],
+    template="Explain {topic} to a complete beginner in 2-3 sentences."
 )
 
-# Fill the placeholder
-formatted_prompt = prompt.invoke(
-    {"concept": "AI Agents"}
-)
+formatted = simple_template.format(topic="AI agents")
 
-print(formatted_prompt.to_string())
+print("=== Formatted Prompt ===")
+print(formatted)
+print()
